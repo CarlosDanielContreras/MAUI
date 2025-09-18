@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="SmartHomeApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SmartHomeApp"
+    Title="Casa Inteligente"
+    FlyoutBehavior="Flyout">
+
+    <!-- Estilos del Shell -->
+    <Shell.Resources>
+        <ResourceDictionary>
+            <Style x:Key="BaseStyle" TargetType="Element">
+                <Setter Property="Shell.BackgroundColor" Value="#1976D2" />
+                <Setter Property="Shell.ForegroundColor" Value="White" />
+                <Setter Property="Shell.TitleColor" Value="White" />
+                <Setter Property="Shell.DisabledColor" Value="#B4B4B4" />
+                <Setter Property="Shell.UnselectedColor" Value="#95FFFFFF" />
+                <Setter Property="Shell.TabBarBackgroundColor" Value="#1976D2" />
+                <Setter Property="Shell.TabBarForegroundColor" Value="White"/>
+                <Setter Property="Shell.TabBarUnselectedColor" Value="#95FFFFFF"/>
+            </Style>
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <!-- Menú lateral (Flyout) -->
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="#0D47A1" HeightRequest="200">
+            <StackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                <Label Text="🏠" FontSize="48" TextColor="White" HorizontalOptions="Center" />
+                <Label Text="Casa Inteligente" FontSize="18" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+                <Label Text="Mi Hogar Conectado" FontSize="14" TextColor="#BBDEFB" HorizontalOptions="Center" />
+            </StackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Páginas principales -->
+    <FlyoutItem Title="Dashboard" Icon="home.png">
+        <ShellContent Route="main" ContentTemplate="{DataTemplate local:MainPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Iluminación" Icon="lightbulb.png">
+        <ShellContent Route="lighting" ContentTemplate="{DataTemplate local:LightingPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Climatización" Icon="thermometer.png">
+        <ShellContent Route="climate" ContentTemplate="{DataTemplate local:ClimatePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Seguridad" Icon="shield.png">
+        <ShellContent Route="security" ContentTemplate="{DataTemplate local:SecurityPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Entretenimiento" Icon="tv.png">
+        <ShellContent Route="entertainment" ContentTemplate="{DataTemplate local:EntertainmentPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Electrodomésticos" Icon="appliances.png">
+        <ShellContent Route="appliances" ContentTemplate="{DataTemplate local:AppliancesPage}" />
+    </FlyoutItem>
+
+    <!-- Separador -->
+    <MenuItem Text="────────────────" IsEnabled="False" />
+
+    <FlyoutItem Title="Configuración" Icon="settings.png">
+        <ShellContent Route="settings" ContentTemplate="{DataTemplate local:SettingsPage}" />
+    </FlyoutItem>
+
+</Shell>

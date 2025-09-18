@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SmartHomeApp.LightingPage"
+             Title="💡 Iluminación">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="RoomFrameStyle" TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="DarkBlue" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="HasShadow" Value="True" />
+                <Setter Property="Margin" Value="10" />
+                <Setter Property="Padding" Value="15" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView BackgroundColor="grey">
+        <StackLayout Padding="20">
+            
+            <!-- Header -->
+            <Frame BackgroundColor="#2196F3" CornerRadius="12" Margin="0,0,0,20">
+                <StackLayout>
+                    <Label Text="Control de Iluminación" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+                    <Label x:Name="StatusLabel" 
+                           Text="5 de 12 luces encendidas"
+                           FontSize="14" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Control General -->
+            <Frame Style="{StaticResource RoomFrameStyle}">
+                <StackLayout>
+                    <Label Text="Control General" FontSize="16" FontAttributes="Bold" TextColor="Black" />
+                    <StackLayout Orientation="Horizontal">
+                        <Button x:Name="AllOnButton" 
+                                Text="Encender Todo" 
+                                BackgroundColor="#4CAF50" 
+                                TextColor="White"
+                                CornerRadius="8"
+                                Clicked="OnAllLightsOn" />
+                        <Button x:Name="AllOffButton" 
+                                Text="Apagar Todo" 
+                                BackgroundColor="#F44336" 
+                                TextColor="White"
+                                CornerRadius="8"
+                                Clicked="OnAllLightsOff" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Sala de Estar -->
+            <Frame Style="{StaticResource RoomFrameStyle}">
+                <StackLayout>
+                    <Label Text="🛋️ Sala de Estar" FontSize="16" FontAttributes="Bold" TextColor="Black" />
+                    
+                    <!-- Luz Principal -->
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="Luz Principal" VerticalOptions="Center" TextColor="Black" />
+                        <Switch Grid.Column="1" x:Name="LivingMainSwitch" IsToggled="True" 
+                                Toggled="OnLightToggled" />
+                        <Label Grid.Column="2" x:Name="LivingMainLabel" Text="ON" 
+                               TextColor="#4CAF50" VerticalOptions="Center" FontAttributes="Bold" />
+                    </Grid>
+                    
+                    <!-- Lámpara de Mesa -->
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="Lámpara de Mesa" VerticalOptions="Center" TextColor="Black" />
+                        <Switch Grid.Column="1" x:Name="LivingLampSwitch" IsToggled="False" 
+                                Toggled="OnLightToggled" />
+                        <Label Grid.Column="2" x:Name="LivingLampLabel" Text="OFF" 
+                               TextColor="#F44336" VerticalOptions="Center" FontAttributes="Bold" />
+                    </Grid>
+                    
+                    <!-- Control de Intensidad -->
+                    <Label Text="Intensidad Luz Principal" TextColor="Black" />
+                    <Slider x:Name="LivingBrightnessSlider" 
+                            Minimum="0" Maximum="100" Value="75"
+                            ValueChanged="OnBrightnessChanged" />
+                    <Label x:Name="LivingBrightnessLabel" Text="75%" HorizontalOptions="Center" TextColor="Black" FontAttributes="Bold" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Cocina -->
+            <Frame Style="{StaticResource RoomFrameStyle}">
+                <StackLayout>
+                    <Label Text="🍳 Cocina" FontSize="16" FontAttributes="Bold" TextColor="Black" />
+                    
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="Luz Principal" VerticalOptions="Center" TextColor="Black" />
+                        <Switch Grid.Column="1" x:Name="KitchenMainSwitch" IsToggled="True" 
+                                Toggled="OnLightToggled" />
+                        <Label Grid.Column="2" x:Name="KitchenMainLabel" Text="ON" 
+                               TextColor="#4CAF50" VerticalOptions="Center" FontAttributes="Bold" />
+                    </Grid>
+                    
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="Luz Encimera" VerticalOptions="Center" TextColor="Black" />
+                        <Switch Grid.Column="1" x:Name="KitchenCounterSwitch" IsToggled="True" 
+                                Toggled="OnLightToggled" />
+                        <Label Grid.Column="2" x:Name="KitchenCounterLabel" Text="ON" 
+                               TextColor="#4CAF50" VerticalOptions="Center" FontAttributes="Bold" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Dormitorio -->
+            <Frame Style="{StaticResource RoomFrameStyle}">
+                <StackLayout>
+                    <Label Text="🛏️ Dormitorio" FontSize="16" FontAttributes="Bold" TextColor="Black" />
+                    
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="Luz Principal" VerticalOptions="Center" TextColor="Black" />
+                        <Switch Grid.Column="1" x:Name="BedroomMainSwitch" IsToggled="False" 
+                                Toggled="OnLightToggled" />
+                        <Label Grid.Column="2" x:Name="BedroomMainLabel" Text="OFF" 
+                               TextColor="#F44336" VerticalOptions="Center" FontAttributes="Bold" />
+                    </Grid>
+                    
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="Lámpara de Noche" VerticalOptions="Center" TextColor="Black" />
+                        <Switch Grid.Column="1" x:Name="BedroomNightSwitch" IsToggled="True" 
+                                Toggled="OnLightToggled" />
+                        <Label Grid.Column="2" x:Name="BedroomNightLabel" Text="ON" 
+                               TextColor="#4CAF50" VerticalOptions="Center" FontAttributes="Bold" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Baño -->
+            <Frame Style="{StaticResource RoomFrameStyle}">
+                <StackLayout>
+                    <Label Text="🚿 Baño" FontSize="16" FontAttributes="Bold" TextColor="Black" />
+                    
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="Luz Principal" VerticalOptions="Center" TextColor="Black" />
+                        <Switch Grid.Column="1" x:Name="BathroomMainSwitch" IsToggled="True" 
+                                Toggled="OnLightToggled" />
+                        <Label Grid.Column="2" x:Name="BathroomMainLabel" Text="ON" 
+                               TextColor="#4CAF50" VerticalOptions="Center" FontAttributes="Bold" />
+                    </Grid>
+                    
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="Luz Espejo" VerticalOptions="Center" TextColor="Black" />
+                        <Switch Grid.Column="1" x:Name="BathroomMirrorSwitch" IsToggled="True" 
+                                Toggled="OnLightToggled" />
+                        <Label Grid.Column="2" x:Name="BathroomMirrorLabel" Text="ON" 
+                               TextColor="#4CAF50" VerticalOptions="Center" FontAttributes="Bold" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Programación -->
+            <Frame Style="{StaticResource RoomFrameStyle}">
+                <StackLayout>
+                    <Label Text="⏰ Programación" FontSize="16" FontAttributes="Bold" TextColor="Black" />
+                    
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Encendido automático" VerticalOptions="Center" TextColor="Black" />
+                        <Switch Grid.Column="1" x:Name="AutoOnSwitch" IsToggled="False" />
+                    </Grid>
+                    
+                    <Grid ColumnDefinitions="*,*">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="Hora de encendido:" TextColor="Black" />
+                            <TimePicker x:Name="OnTimePicker" Time="18:00" />
+                        </StackLayout>
+                        <StackLayout Grid.Column="1">
+                            <Label Text="Hora de apagado:" TextColor="Black" />
+                            <TimePicker x:Name="OffTimePicker" Time="23:00" />
+                        </StackLayout>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>

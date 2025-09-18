@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SmartHomeApp.SecurityPage"
+             Title="🔒 Seguridad">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="CardFrameStyle" TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="HasShadow" Value="True" />
+                <Setter Property="Margin" Value="10" />
+                <Setter Property="Padding" Value="15" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView BackgroundColor="#F5F5F5">
+        <StackLayout Padding="20">
+            
+            <!-- Header -->
+            <Frame BackgroundColor="#4CAF50" CornerRadius="12" Margin="0,0,0,20">
+                <StackLayout>
+                    <Label Text="Sistema de Seguridad" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+                    <Label x:Name="SecurityStatusLabel" 
+                           Text="Sistema ACTIVADO - Todo seguro"
+                           FontSize="14" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Control Principal de Alarma -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="🚨 Alarma Principal" FontSize="18" FontAttributes="Bold" />
+                    
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label x:Name="AlarmStatusLabel" Text="Sistema Activado" 
+                                   FontSize="16" FontAttributes="Bold" TextColor="#4CAF50" />
+                            <Label x:Name="LastActivityLabel" Text="Última actividad: Hoy 14:30" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Switch Grid.Column="1" x:Name="MainAlarmSwitch" IsToggled="True" 
+                                Toggled="OnMainAlarmToggled" />
+                    </Grid>
+
+                    <!-- Botones de Modo -->
+                    <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="0,15,0,0">
+                        <Button x:Name="HomeMode" Text="🏠 Casa" 
+                                BackgroundColor="#4CAF50" TextColor="White" CornerRadius="8"
+                                Clicked="OnHomeModeClicked" />
+                        <Button x:Name="AwayMode" Text="🚪 Ausente" 
+                                BackgroundColor="#9E9E9E" TextColor="White" CornerRadius="8"
+                                Clicked="OnAwayModeClicked" />
+                        <Button x:Name="NightMode" Text="🌙 Noche" 
+                                BackgroundColor="#9E9E9E" TextColor="White" CornerRadius="8"
+                                Clicked="OnNightModeClicked" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Cámaras de Seguridad -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="📹 Cámaras de Seguridad" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- Cámara Entrada -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <Label Grid.Column="0" Text="🚪 Entrada Principal" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        <Button Grid.Column="2" Text="📱 Ver" WidthRequest="60" HeightRequest="40" 
+                                CornerRadius="8" BackgroundColor="#2196F3" TextColor="White"
+                                Clicked="OnViewCameraClicked" />
+                        <Switch Grid.Column="3" x:Name="Camera1Switch" IsToggled="True" />
+                    </Grid>
+                    
+                    <!-- Cámara Jardín -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <Label Grid.Column="0" Text="🌳 Jardín Trasero" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        <Button Grid.Column="2" Text="📱 Ver" WidthRequest="60" HeightRequest="40" 
+                                CornerRadius="8" BackgroundColor="#2196F3" TextColor="White"
+                                Clicked="OnViewCameraClicked" />
+                        <Switch Grid.Column="3" x:Name="Camera2Switch" IsToggled="True" />
+                    </Grid>
+                    
+                    <!-- Cámara Garaje -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <Label Grid.Column="0" Text="🚗 Garaje" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="●" TextColor="#FF9800" VerticalOptions="Center" FontSize="20" />
+                        <Button Grid.Column="2" Text="📱 Ver" WidthRequest="60" HeightRequest="40" 
+                                CornerRadius="8" BackgroundColor="#2196F3" TextColor="White"
+                                Clicked="OnViewCameraClicked" />
+                        <Switch Grid.Column="3" x:Name="Camera3Switch" IsToggled="False" />
+                    </Grid>
+
+                    <Button Text="📺 Ver Todas las Cámaras" 
+                            BackgroundColor="#2196F3" TextColor="White" CornerRadius="8"
+                            Margin="0,10,0,0" Clicked="OnViewAllCamerasClicked" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Sensores -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="🔍 Sensores" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- Sensor de Movimiento -->
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="🚶 Movimiento - Sala" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Sin actividad" FontSize="12" TextColor="Gray" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="✅" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                    </Grid>
+                    
+                    <!-- Sensor de Puerta -->
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="🚪 Puerta Principal" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Cerrada" FontSize="12" TextColor="Gray" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="✅" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                    </Grid>
+                    
+                    <!-- Sensor de Ventana -->
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="🪟 Ventanas" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Todas cerradas" FontSize="12" TextColor="Gray" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="✅" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                    </Grid>
+                    
+                    <!-- Detector de Humo -->
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="💨 Detector de Humo" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Normal" FontSize="12" TextColor="Gray" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="✅" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Control de Acceso -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="🔑 Control de Acceso" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- Cerradura Principal -->
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="🚪 Puerta Principal" VerticalOptions="Center" />
+                        <Label Grid.Column="1" x:Name="DoorLockLabel" Text="Cerrada" 
+                               TextColor="#4CAF50" VerticalOptions="Center" FontSize="14" FontAttributes="Bold" />
+                        <Button Grid.Column="2" x:Name="DoorLockButton" Text="🔓"
+                                WidthRequest="50" HeightRequest="40" CornerRadius="8"
+                                BackgroundColor="#FF5722" TextColor="White"
+                                Clicked="OnDoorLockToggle" />
+                    </Grid>
+                    
+                    <!-- Garaje -->
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="🚗 Puerta Garaje" VerticalOptions="Center" />
+                        <Label Grid.Column="1" x:Name="GarageLockLabel" Text="Cerrada" 
+                               TextColor="#4CAF50" VerticalOptions="Center" FontSize="14" FontAttributes="Bold" />
+                        <Button Grid.Column="2" x:Name="GarageLockButton" Text="🔓"
+                                WidthRequest="50" HeightRequest="40" CornerRadius="8"
+                                BackgroundColor="#FF5722" TextColor="White"
+                                Clicked="OnGarageLockToggle" />
+                    </Grid>
+                    
+                    <!-- Acceso temporal -->
+                    <Button Text="🔑 Generar Código Temporal" 
+                            BackgroundColor="#FF9800" TextColor="White" CornerRadius="8"
+                            Margin="0,10,0,0" Clicked="OnGenerateTempCodeClicked" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Historial de Eventos -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="📋 Historial de Eventos" FontSize="16" FontAttributes="Bold" />
+                    
+                    <StackLayout x:Name="EventHistoryStack">
+                        <!-- Evento 1 -->
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Label Grid.Column="0" Text="🕐" VerticalOptions="Center" />
+                            <StackLayout Grid.Column="1" Margin="10,0">
+                                <Label Text="Sistema activado" FontSize="14" />
+                                <Label Text="Hoy 14:30" FontSize="12" TextColor="Gray" />
+                            </StackLayout>
+                            <Label Grid.Column="2" Text="✅" TextColor="#4CAF50" VerticalOptions="Center" />
+                        </Grid>
+                        
+                        <!-- Evento 2 -->
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Label Grid.Column="0" Text="🚪" VerticalOptions="Center" />
+                            <StackLayout Grid.Column="1" Margin="10,0">
+                                <Label Text="Puerta principal abierta" FontSize="14" />
+                                <Label Text="Hoy 14:25" FontSize="12" TextColor="Gray" />
+                            </StackLayout>
+                            <Label Grid.Column="2" Text="ℹ️" VerticalOptions="Center" />
+                        </Grid>
+                        
+                        <!-- Evento 3 -->
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Label Grid.Column="0" Text="📹" VerticalOptions="Center" />
+                            <StackLayout Grid.Column="1" Margin="10,0">
+                                <Label Text="Movimiento detectado - Jardín" FontSize="14" />
+                                <Label Text="Hoy 13:45" FontSize="12" TextColor="Gray" />
+                            </StackLayout>
+                            <Label Grid.Column="2" Text="⚠️" TextColor="#FF9800" VerticalOptions="Center" />
+                        </Grid>
+                    </StackLayout>
+                    
+                    <Button Text="📊 Ver Historial Completo" 
+                            BackgroundColor="#607D8B" TextColor="White" CornerRadius="8"
+                            Margin="0,10,0,0" Clicked="OnViewFullHistoryClicked" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Configuración de Emergencia -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="🚨 Emergencia" FontSize="16" FontAttributes="Bold" />
+                    
+                    <Grid ColumnDefinitions="*,*">
+                        <Button Grid.Column="0" Text="🚨 Pánico" 
+                                BackgroundColor="#F44336" TextColor="White" CornerRadius="8"
+                                Clicked="OnPanicButtonClicked" />
+                        <Button Grid.Column="1" Text="🚒 Bomberos" 
+                                BackgroundColor="#FF5722" TextColor="White" CornerRadius="8"
+                                Clicked="OnFireButtonClicked" />
+                    </Grid>
+                    
+                    <Label Text="⚠️ Solo usar en caso de emergencia real" 
+                           FontSize="12" TextColor="#F44336" HorizontalOptions="Center" 
+                           Margin="0,10,0,0" />
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>

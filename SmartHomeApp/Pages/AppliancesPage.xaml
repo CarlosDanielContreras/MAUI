@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SmartHomeApp.AppliancesPage"
+             Title="🏠 Electrodomésticos">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="CardFrameStyle" TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="HasShadow" Value="True" />
+                <Setter Property="Margin" Value="10" />
+                <Setter Property="Padding" Value="15" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView BackgroundColor="#F5F5F5">
+        <StackLayout Padding="20">
+            
+            <!-- Header -->
+            <Frame BackgroundColor="#FF9800" CornerRadius="12" Margin="0,0,0,20">
+                <StackLayout>
+                    <Label Text="Control de Electrodomésticos" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+                    <Label x:Name="AppliancesStatusLabel" 
+                           Text="4 dispositivos activos"
+                           FontSize="14" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Cocina -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="🍳 Electrodomésticos de Cocina" FontSize="18" FontAttributes="Bold" />
+                    
+                    <!-- Refrigeradora -->
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="❄️ Refrigeradora" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="FridgeStatusLabel" Text="Temp: 4°C - Estado: Normal" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        <Button Grid.Column="2" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#FF9800" TextColor="White"
+                                Clicked="OnFridgeSettingsClicked" />
+                    </Grid>
+                    
+                    <!-- Horno -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🔥 Horno Eléctrico" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="OvenStatusLabel" Text="Apagado" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#F44336" VerticalOptions="Center" FontSize="20" />
+                        <Switch Grid.Column="2" x:Name="OvenSwitch" IsToggled="False" 
+                                Toggled="OnOvenToggled" />
+                        <Button Grid.Column="3" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#FF9800" TextColor="White"
+                                Clicked="OnOvenSettingsClicked" />
+                    </Grid>
+                    
+                    <!-- Microondas -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="📡 Microondas" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="MicrowaveStatusLabel" Text="Listo para usar" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        <Button Grid.Column="2" Text="▶️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#4CAF50" TextColor="White"
+                                Clicked="OnMicrowaveStartClicked" />
+                        <Button Grid.Column="3" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#FF9800" TextColor="White"
+                                Clicked="OnMicrowaveSettingsClicked" />
+                    </Grid>
+                    
+                    <!-- Lavavajillas -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🍽️ Lavavajillas" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="DishwasherStatusLabel" Text="Ciclo terminado" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        <Button Grid.Column="2" Text="▶️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#4CAF50" TextColor="White"
+                                Clicked="OnDishwasherStartClicked" />
+                        <Button Grid.Column="3" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#FF9800" TextColor="White"
+                                Clicked="OnDishwasherSettingsClicked" />
+                    </Grid>
+
+                    <!-- Cafetera -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="☕ Cafetera Smart" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="CoffeeMakerStatusLabel" Text="Lista - Café listo" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        <Button Grid.Column="2" Text="☕" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#8D6E63" TextColor="White"
+                                Clicked="OnCoffeeMakerStartClicked" />
+                        <Button Grid.Column="3" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#FF9800" TextColor="White"
+                                Clicked="OnCoffeeMakerSettingsClicked" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Lavandería -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="👕 Electrodomésticos de Lavandería" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- Lavadora -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="👔 Lavadora" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="WasherStatusLabel" Text="Ciclo en progreso - 25 min restantes" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#2196F3" VerticalOptions="Center" FontSize="20" />
+                        <ProgressBar Grid.Column="2" Progress="0.6" WidthRequest="60" VerticalOptions="Center" />
+                        <Button Grid.Column="3" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#FF9800" TextColor="White"
+                                Clicked="OnWasherSettingsClicked" />
+                    </Grid>
+                    
+                    <!-- Secadora -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🌀 Secadora" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="DryerStatusLabel" Text="Apagada" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#F44336" VerticalOptions="Center" FontSize="20" />
+                        <Switch Grid.Column="2" x:Name="DryerSwitch" IsToggled="False" 
+                                Toggled="OnDryerToggled" />
+                        <Button Grid.Column="3" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#FF9800" TextColor="White"
+                                Clicked="OnDryerSettingsClicked" />
+                    </Grid>
+                    
+                    <!-- Plancha Smart -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🔥 Plancha Smart" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="IronStatusLabel" Text="Calentando - 180°C" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#FF5722" VerticalOptions="Center" FontSize="20" />
+                        <Switch Grid.Column="2" x:Name="IronSwitch" IsToggled="True" 
+                                Toggled="OnIronToggled" />
+                        <Button Grid.Column="3" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#FF9800" TextColor="White"
+                                Clicked="OnIronSettingsClicked" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Limpieza -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="🧹 Electrodomésticos de Limpieza" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- Robot Aspiradora -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🤖 Robot Aspiradora" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="VacuumStatusLabel" Text="Limpiando sala - 65% completado" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#2196F3" VerticalOptions="Center" FontSize="20" />
+                        <Button Grid.Column="2" Text="🏠" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#4CAF50" TextColor="White"
+                                Clicked="OnVacuumReturnClicked" />
+                        <Button Grid.Column="3" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#FF9800" TextColor="White"
+                                Clicked="OnVacuumSettingsClicked" />
+                    </Grid>
+                    
+                    <!-- Robot Trapeador -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🧽 Robot Trapeador" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="MopStatusLabel" Text="En base de carga" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        <Button Grid.Column="2" Text="▶️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#4CAF50" TextColor="White"
+                                Clicked="OnMopStartClicked" />
+                        <Button Grid.Column="3" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#FF9800" TextColor="White"
+                                Clicked="OnMopSettingsClicked" />
+                    </Grid>
+                    
+                    <!-- Purificador de Aire -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="💨 Purificador de Aire" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="AirPurifierStatusLabel" Text="Activo - Calidad: Buena" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        <Switch Grid.Column="2" x:Name="AirPurifierSwitch" IsToggled="True" 
+                                Toggled="OnAirPurifierToggled" />
+                        <Button Grid.Column="3" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#FF9800" TextColor="White"
+                                Clicked="OnAirPurifierSettingsClicked" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Agua y Calefacción -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="💧 Agua y Calefacción" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- Calentador de Agua -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🔥 Calentador de Agua" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="WaterHeaterStatusLabel" Text="Activo - 65°C" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#FF5722" VerticalOptions="Center" FontSize="20" />
+                        <Switch Grid.Column="2" x:Name="WaterHeaterSwitch" IsToggled="True" 
+                                Toggled="OnWaterHeaterToggled" />
+                        <Button Grid.Column="3" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#FF9800" TextColor="White"
+                                Clicked="OnWaterHeaterSettingsClicked" />
+                    </Grid>
+                    
+                    <!-- Bomba de Agua -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="💧 Bomba de Agua" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="WaterPumpStatusLabel" Text="Automático - Presión normal" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#2196F3" VerticalOptions="Center" FontSize="20" />
+                        <Switch Grid.Column="2" x:Name="WaterPumpSwitch" IsToggled="True" 
+                                Toggled="OnWaterPumpToggled" />
+                        <Button Grid.Column="3" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#FF9800" TextColor="White"
+                                Clicked="OnWaterPumpSettingsClicked" />
+                    </Grid>
+                    
+                    <!-- Sistema de Riego -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🌱 Sistema de Riego" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="IrrigationStatusLabel" Text="Programado - Próximo: 06:00" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        <Button Grid.Column="2" Text="💧" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#4CAF50" TextColor="White"
+                                Clicked="OnIrrigationStartClicked" />
+                        <Button Grid.Column="3" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#FF9800" TextColor="White"
+                                Clicked="OnIrrigationSettingsClicked" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Control de Energía -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="⚡ Control de Energía" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- Consumo en tiempo real -->
+                    <Grid ColumnDefinitions="*,*,*">
+                        <StackLayout Grid.Column="0" HorizontalOptions="Center">
+                            <Label Text="Actual" FontSize="12" TextColor="Gray" />
+                            <Label x:Name="CurrentPowerLabel" Text="3.2 kW" FontSize="18" FontAttributes="Bold" TextColor="#FF5722" />
+                        </StackLayout>
+                        <StackLayout Grid.Column="1" HorizontalOptions="Center">
+                            <Label Text="Hoy" FontSize="12" TextColor="Gray" />
+                            <Label x:Name="TodayPowerLabel" Text="28.5 kWh" FontSize="18" FontAttributes="Bold" TextColor="#2196F3" />
+                        </StackLayout>
+                        <StackLayout Grid.Column="2" HorizontalOptions="Center">
+                            <Label Text="Este mes" FontSize="12" TextColor="Gray" />
+                            <Label x:Name="MonthPowerLabel" Text="485 kWh" FontSize="18" FontAttributes="Bold" TextColor="#4CAF50" />
+                        </StackLayout>
+                    </Grid>
+                    
+                    <!-- Top consumidores -->
+                    <Label Text="📊 Mayor Consumo Actual" Margin="0,15,0,5" FontSize="14" FontAttributes="Bold" />
+                    <StackLayout>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="1. Calentador de agua" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="1.2 kW" VerticalOptions="Center" FontAttributes="Bold" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="2. Aire acondicionado" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="0.8 kW" VerticalOptions="Center" FontAttributes="Bold" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="3. Lavadora" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="0.6 kW" VerticalOptions="Center" FontAttributes="Bold" />
+                        </Grid>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Rutinas Automáticas -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="⏰ Rutinas Automáticas" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- Rutina Mañana -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🌅 Rutina Mañana (06:00)" FontSize="14" FontAttributes="Bold" />
+                            <Label Text="Cafetera, calentador, riego jardín" FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Switch Grid.Column="1" x:Name="MorningRoutineSwitch" IsToggled="True" />
+                    </Grid>
+                    
+                    <!-- Rutina Noche -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🌙 Rutina Noche (22:00)" FontSize="14" FontAttributes="Bold" />
+                            <Label Text="Lavavajillas, purificador, ahorro energía" FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Switch Grid.Column="1" x:Name="NightRoutineSwitch" IsToggled="True" />
+                    </Grid>
+                    
+                    <!-- Rutina Ausencia -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🚪 Rutina Ausencia" FontSize="14" FontAttributes="Bold" />
+                            <Label Text="Apagar electrodomésticos no esenciales" FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Switch Grid.Column="1" x:Name="AwayRoutineSwitch" IsToggled="False" />
+                    </Grid>
+                    
+                    <!-- Botones de acción -->
+                    <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="0,15,0,0">
+                        <Button Text="▶️ Ejecutar Rutina" 
+                                BackgroundColor="#4CAF50" TextColor="White" CornerRadius="8"
+                                Clicked="OnExecuteRoutineClicked" />
+                        <Button Text="⚙️ Configurar" 
+                                BackgroundColor="#FF9800" TextColor="White" CornerRadius="8"
+                                Clicked="OnConfigureRoutinesClicked" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Acciones Rápidas -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="⚡ Acciones Rápidas" FontSize="16" FontAttributes="Bold" />
+                    
+                    <Grid ColumnDefinitions="*,*">
+                        <Button Grid.Column="0" Text="🔴 Apagar Todo" 
+                                BackgroundColor="#F44336" TextColor="White" CornerRadius="8"
+                                Margin="5" Clicked="OnTurnOffAllClicked" />
+                        <Button Grid.Column="1" Text="💡 Modo Eco" 
+                                BackgroundColor="#4CAF50" TextColor="White" CornerRadius="8"
+                                Margin="5" Clicked="OnEcoModeClicked" />
+                    </Grid>
+                    
+                    <Grid ColumnDefinitions="*,*">
+                        <Button Grid.Column="0" Text="🏠 Rutina Casa" 
+                                BackgroundColor="#2196F3" TextColor="White" CornerRadius="8"
+                                Margin="5" Clicked="OnHomeRoutineClicked" />
+                        <Button Grid.Column="1" Text="📱 Diagnóstico" 
+                                BackgroundColor="#FF9800" TextColor="White" CornerRadius="8"
+                                Margin="5" Clicked="OnDiagnosticsClicked" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>

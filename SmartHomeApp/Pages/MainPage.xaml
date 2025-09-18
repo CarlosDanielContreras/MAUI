@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SmartHomeApp.MainPage"
+             Title="Casa Inteligente">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Estilos para botones -->
+            <Style x:Key="ModuleButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#2196F3" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="CornerRadius" Value="15" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HeightRequest" Value="120" />
+                <Setter Property="Margin" Value="10" />
+            </Style>
+            
+            <!-- Estilo para tarjetas de estado -->
+            <Style x:Key="StatusCardStyle" TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="HasShadow" Value="True" />
+                <Setter Property="Margin" Value="10,5" />
+                <Setter Property="Padding" Value="15" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <StackLayout Padding="20" BackgroundColor="#F5F5F5">
+            
+            <!-- Header -->
+            <Frame BackgroundColor="#1976D2" CornerRadius="12" Margin="0,0,0,20">
+                <StackLayout>
+                    <Label Text="🏠 Mi Casa Inteligente" 
+                           FontSize="24" 
+                           FontAttributes="Bold" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+                    <Label x:Name="DateTimeLabel" 
+                           FontSize="14" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" 
+                           Margin="0,5,0,0" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Resumen de Estado -->
+            <Label Text="Estado Actual" FontSize="18" FontAttributes="Bold" TextColor="Black" Margin="0,0,0,10" />
+            
+            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*">
+                <!-- Temperatura -->
+                <Frame Grid.Row="0" Grid.Column="0" Style="{StaticResource StatusCardStyle}">
+                    <StackLayout>
+                        <Label Text="🌡️ Temperatura" FontSize="14" FontAttributes="Bold" TextColor="Black" />
+                        <Label x:Name="TemperatureLabel" Text="22°C" FontSize="20" TextColor="#FF5722" FontAttributes="Bold" />
+                        <Label Text="Óptima" FontSize="12" TextColor="#666666" />
+                    </StackLayout>
+                </Frame>
+
+                <!-- Luces Encendidas -->
+                <Frame Grid.Row="0" Grid.Column="1" Style="{StaticResource StatusCardStyle}">
+                    <StackLayout>
+                        <Label Text="💡 Luces" FontSize="14" FontAttributes="Bold" TextColor="Black" />
+                        <Label x:Name="LightsLabel" Text="5 encendidas" FontSize="16" TextColor="#4CAF50" FontAttributes="Bold" />
+                        <Label Text="de 12 total" FontSize="12" TextColor="#666666" />
+                    </StackLayout>
+                </Frame>
+
+                <!-- Seguridad -->
+                <Frame Grid.Row="1" Grid.Column="0" Style="{StaticResource StatusCardStyle}">
+                    <StackLayout>
+                        <Label Text="🔒 Seguridad" FontSize="14" FontAttributes="Bold" TextColor="Black" />
+                        <Label x:Name="SecurityLabel" Text="Activada" FontSize="16" TextColor="#4CAF50" FontAttributes="Bold" />
+                        <Label Text="Todo seguro" FontSize="12" TextColor="#666666" />
+                    </StackLayout>
+                </Frame>
+
+                <!-- Consumo Energético -->
+                <Frame Grid.Row="1" Grid.Column="1" Style="{StaticResource StatusCardStyle}">
+                    <StackLayout>
+                        <Label Text="⚡ Energía" FontSize="14" FontAttributes="Bold" TextColor="Black" />
+                        <Label x:Name="EnergyLabel" Text="2.3 kW" FontSize="16" TextColor="#FF9800" FontAttributes="Bold" />
+                        <Label Text="Consumo actual" FontSize="12" TextColor="#666666" />
+                    </StackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- Módulos de Control -->
+            <Label Text="Módulos de Control" FontSize="18" FontAttributes="Bold" TextColor="Black" Margin="0,30,0,10" />
+            
+            <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,*">
+                <!-- Iluminación -->
+                <Button Grid.Row="0" Grid.Column="0" 
+                        Text="💡&#x0a;Iluminación" 
+                        Style="{StaticResource ModuleButtonStyle}"
+                        Clicked="OnLightingClicked" />
+
+                <!-- Climatización -->
+                <Button Grid.Row="0" Grid.Column="1" 
+                        Text="🌡️&#x0a;Climatización" 
+                        Style="{StaticResource ModuleButtonStyle}"
+                        BackgroundColor="#FF5722"
+                        Clicked="OnClimateClicked" />
+
+                <!-- Seguridad -->
+                <Button Grid.Row="1" Grid.Column="0" 
+                        Text="🔒&#x0a;Seguridad" 
+                        Style="{StaticResource ModuleButtonStyle}"
+                        BackgroundColor="#4CAF50"
+                        Clicked="OnSecurityClicked" />
+
+                <!-- Entretenimiento -->
+                <Button Grid.Row="1" Grid.Column="1" 
+                        Text="📺&#x0a;Entretenimiento" 
+                        Style="{StaticResource ModuleButtonStyle}"
+                        BackgroundColor="#9C27B0"
+                        Clicked="OnEntertainmentClicked" />
+
+                <!-- Electrodomésticos -->
+                <Button Grid.Row="2" Grid.Column="0" 
+                        Text="🏠&#x0a;Electrodomésticos" 
+                        Style="{StaticResource ModuleButtonStyle}"
+                        BackgroundColor="#FF9800"
+                        Clicked="OnAppliancesClicked" />
+
+                <!-- Configuración -->
+                <Button Grid.Row="2" Grid.Column="1" 
+                        Text="⚙️&#x0a;Configuración" 
+                        Style="{StaticResource ModuleButtonStyle}"
+                        BackgroundColor="#607D8B"
+                        Clicked="OnSettingsClicked" />
+            </Grid>
+
+            <!-- Accesos Rápidos -->
+            <Label Text="Accesos Rápidos" FontSize="18" FontAttributes="Bold" TextColor="Black" Margin="0,30,0,10" />
+            
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center">
+                <Button Text="🌙 Modo Nocturno" 
+                        BackgroundColor="#37474F" 
+                        TextColor="White"
+                        CornerRadius="20"
+                        Padding="20,10"
+                        Margin="5"
+                        Clicked="OnNightModeClicked" />
+                
+                <Button Text="🏠 Llegar a Casa" 
+                        BackgroundColor="#4CAF50" 
+                        TextColor="White"
+                        CornerRadius="20"
+                        Padding="20,10"
+                        Margin="5"
+                        Clicked="OnArrivalModeClicked" />
+                
+                <Button Text="🚪 Salir" 
+                        BackgroundColor="#F44336" 
+                        TextColor="White"
+                        CornerRadius="20"
+                        Padding="20,10"
+                        Margin="5"
+                        Clicked="OnAwayModeClicked" />
+            </StackLayout>
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>

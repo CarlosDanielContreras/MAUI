@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SmartHomeApp.EntertainmentPage"
+             Title="📺 Entretenimiento">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="CardFrameStyle" TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="HasShadow" Value="True" />
+                <Setter Property="Margin" Value="10" />
+                <Setter Property="Padding" Value="15" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView BackgroundColor="#F5F5F5">
+        <StackLayout Padding="20">
+            
+            <!-- Header -->
+            <Frame BackgroundColor="#9C27B0" CornerRadius="12" Margin="0,0,0,20">
+                <StackLayout>
+                    <Label Text="Centro de Entretenimiento" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+                    <Label x:Name="EntertainmentStatusLabel" 
+                           Text="3 dispositivos activos"
+                           FontSize="14" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Control de TV Principal -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="📺 TV Sala Principal" FontSize="18" FontAttributes="Bold" />
+                    
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label x:Name="TVStatusLabel" Text="Encendida - Netflix" 
+                                   FontSize="16" FontAttributes="Bold" TextColor="#4CAF50" />
+                            <Label x:Name="TVChannelLabel" Text="Canal: Stranger Things S4" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Switch Grid.Column="1" x:Name="MainTVSwitch" IsToggled="True" 
+                                Toggled="OnMainTVToggled" />
+                    </Grid>
+
+                    <!-- Control de volumen -->
+                    <StackLayout Margin="0,15,0,0">
+                        <Label Text="🔊 Volumen" />
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Button Grid.Column="0" Text="🔇" WidthRequest="40" HeightRequest="40" 
+                                    CornerRadius="20" BackgroundColor="#9C27B0" TextColor="White"
+                                    Clicked="OnMuteClicked" />
+                            <Slider Grid.Column="1" x:Name="VolumeSlider" 
+                                    Minimum="0" Maximum="100" Value="45" Margin="10,0"
+                                    ValueChanged="OnVolumeChanged" />
+                            <Label Grid.Column="2" x:Name="VolumeLabel" Text="45%" VerticalOptions="Center" />
+                        </Grid>
+                    </StackLayout>
+
+                    <!-- Apps de Streaming -->
+                    <Label Text="📱 Apps de Streaming" Margin="0,15,0,5" />
+                    <StackLayout Orientation="Horizontal" HorizontalOptions="Center">
+                        <Button Text="📺 Netflix" BackgroundColor="#E50914" TextColor="White" 
+                                CornerRadius="8" Clicked="OnNetflixClicked" />
+                        <Button Text="📽️ Prime" BackgroundColor="#00A8E1" TextColor="White" 
+                                CornerRadius="8" Clicked="OnPrimeClicked" />
+                        <Button Text="🎬 Disney+" BackgroundColor="#113CCF" TextColor="White" 
+                                CornerRadius="8" Clicked="OnDisneyClicked" />
+                        <Button Text="📺 YouTube" BackgroundColor="#FF0000" TextColor="White" 
+                                CornerRadius="8" Clicked="OnYouTubeClicked" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Sistema de Audio -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="🎵 Sistema de Audio" FontSize="16" FontAttributes="Bold" />
+                    
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label x:Name="AudioStatusLabel" Text="Reproduciendo" 
+                                   FontSize="14" FontAttributes="Bold" TextColor="#4CAF50" />
+                            <Label x:Name="CurrentSongLabel" Text="♪ The Weeknd - Blinding Lights" 
+                                   FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Switch Grid.Column="1" x:Name="AudioSwitch" IsToggled="True" 
+                                Toggled="OnAudioToggled" />
+                    </Grid>
+
+                    <!-- Controles de reproducción -->
+                    <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="0,15,0,0">
+                        <Button Text="⏮️" FontSize="20" WidthRequest="50" HeightRequest="50" 
+                                CornerRadius="25" BackgroundColor="#9C27B0" TextColor="White"
+                                Clicked="OnPreviousClicked" />
+                        <Button x:Name="PlayPauseButton" Text="⏸️" FontSize="24" WidthRequest="60" HeightRequest="60" 
+                                CornerRadius="30" BackgroundColor="#9C27B0" TextColor="White"
+                                Clicked="OnPlayPauseClicked" />
+                        <Button Text="⏭️" FontSize="20" WidthRequest="50" HeightRequest="50" 
+                                CornerRadius="25" BackgroundColor="#9C27B0" TextColor="White"
+                                Clicked="OnNextClicked" />
+                    </StackLayout>
+
+                    <!-- Servicios de música -->
+                    <Label Text="🎼 Servicios de Música" Margin="0,15,0,5" />
+                    <StackLayout Orientation="Horizontal" HorizontalOptions="Center">
+                        <Button Text="🎵 Spotify" BackgroundColor="#1DB954" TextColor="White" 
+                                CornerRadius="8" Clicked="OnSpotifyClicked" />
+                        <Button Text="🎶 Apple Music" BackgroundColor="#FA233B" TextColor="White" 
+                                CornerRadius="8" Clicked="OnAppleMusicClicked" />
+                        <Button Text="📻 Radio" BackgroundColor="#FF6B35" TextColor="White" 
+                                CornerRadius="8" Clicked="OnRadioClicked" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Dispositivos por Habitación -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="🏠 Entretenimiento por Habitación" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- Sala de Estar -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <Label Grid.Column="0" Text="🛋️ Sala - TV 65'" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Netflix" FontSize="12" TextColor="Gray" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        <Switch Grid.Column="3" x:Name="LivingTVSwitch" IsToggled="True" />
+                    </Grid>
+                    
+                    <!-- Dormitorio -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <Label Grid.Column="0" Text="🛏️ Dormitorio - TV 43'" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Apagada" FontSize="12" TextColor="Gray" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="●" TextColor="#F44336" VerticalOptions="Center" FontSize="20" />
+                        <Switch Grid.Column="3" x:Name="BedroomTVSwitch" IsToggled="False" />
+                    </Grid>
+                    
+                    <!-- Cocina -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <Label Grid.Column="0" Text="🍳 Cocina - Speaker" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Radio FM" FontSize="12" TextColor="Gray" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        <Switch Grid.Column="3" x:Name="KitchenSpeakerSwitch" IsToggled="True" />
+                    </Grid>
+                    
+                    <!-- Baño -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                        <Label Grid.Column="0" Text="🚿 Baño - Speaker" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Playlist" FontSize="12" TextColor="Gray" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        <Switch Grid.Column="3" x:Name="BathroomSpeakerSwitch" IsToggled="True" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Gaming Zone -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="🎮 Zona Gaming" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- PlayStation -->
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="🎮 PlayStation 5" VerticalOptions="Center" />
+                        <Label Grid.Column="1" x:Name="PS5StatusLabel" Text="Encendida - FIFA 24" 
+                               FontSize="12" TextColor="#4CAF50" VerticalOptions="Center" />
+                        <Switch Grid.Column="2" x:Name="PS5Switch" IsToggled="True" />
+                    </Grid>
+                    
+                    <!-- Xbox -->
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="🎮 Xbox Series X" VerticalOptions="Center" />
+                        <Label Grid.Column="1" x:Name="XboxStatusLabel" Text="Modo reposo" 
+                               FontSize="12" TextColor="Gray" VerticalOptions="Center" />
+                        <Switch Grid.Column="2" x:Name="XboxSwitch" IsToggled="False" />
+                    </Grid>
+                    
+                    <!-- Nintendo Switch -->
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Grid.Column="0" Text="🎮 Nintendo Switch" VerticalOptions="Center" />
+                        <Label Grid.Column="1" x:Name="SwitchStatusLabel" Text="Cargando" 
+                               FontSize="12" TextColor="Gray" VerticalOptions="Center" />
+                        <Switch Grid.Column="2" x:Name="NintendoSwitch" IsToggled="False" />
+                    </Grid>
+
+                    <Button Text="🎮 Iniciar Sesión Gaming" 
+                            BackgroundColor="#9C27B0" TextColor="White" CornerRadius="8"
+                            Margin="0,10,0,0" Clicked="OnGamingSessionClicked" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Iluminación Ambiental -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="💡 Iluminación Ambiental" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- LED Strip -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="🌈 Tiras LED RGB" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" x:Name="LEDSwitch" IsToggled="True" 
+                                Toggled="OnLEDToggled" />
+                    </Grid>
+                    
+                    <!-- Colores predefinidos -->
+                    <Label Text="🎨 Colores Predefinidos" Margin="0,10,0,5" />
+                    <StackLayout Orientation="Horizontal" HorizontalOptions="Center">
+                        <Button Text="🔴" BackgroundColor="#F44336" TextColor="White" 
+                                CornerRadius="8" WidthRequest="50" Clicked="OnColorClicked" />
+                        <Button Text="🟢" BackgroundColor="#4CAF50" TextColor="White" 
+                                CornerRadius="8" WidthRequest="50" Clicked="OnColorClicked" />
+                        <Button Text="🔵" BackgroundColor="#2196F3" TextColor="White" 
+                                CornerRadius="8" WidthRequest="50" Clicked="OnColorClicked" />
+                        <Button Text="🟡" BackgroundColor="#FFEB3B" TextColor="Black" 
+                                CornerRadius="8" WidthRequest="50" Clicked="OnColorClicked" />
+                        <Button Text="🟣" BackgroundColor="#9C27B0" TextColor="White" 
+                                CornerRadius="8" WidthRequest="50" Clicked="OnColorClicked" />
+                    </StackLayout>
+                    
+                    <!-- Modos especiales -->
+                    <Label Text="✨ Modos Especiales" Margin="0,15,0,5" />
+                    <StackLayout Orientation="Horizontal" HorizontalOptions="Center">
+                        <Button Text="🎬 Cine" BackgroundColor="#37474F" TextColor="White" 
+                                CornerRadius="8" Clicked="OnCinemaModeClicked" />
+                        <Button Text="🎉 Fiesta" BackgroundColor="#E91E63" TextColor="White" 
+                                CornerRadius="8" Clicked="OnPartyModeClicked" />
+                        <Button Text="😴 Relajante" BackgroundColor="#00BCD4" TextColor="White" 
+                                CornerRadius="8" Clicked="OnRelaxModeClicked" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Programación y Automatización -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="⏰ Programación y Rutinas" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- Rutina de cine -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🎬 Modo Cine" FontSize="14" FontAttributes="Bold" />
+                            <Label Text="Luces tenues, audio surround, TV encendida" FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Button Grid.Column="1" Text="▶️" WidthRequest="50" HeightRequest="40" 
+                                CornerRadius="8" BackgroundColor="#9C27B0" TextColor="White"
+                                Clicked="OnActivateCinemaClicked" />
+                    </Grid>
+                    
+                    <!-- Rutina de fiesta -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🎉 Modo Fiesta" FontSize="14" FontAttributes="Bold" />
+                            <Label Text="Luces RGB, música alta, todos los speakers" FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Button Grid.Column="1" Text="▶️" WidthRequest="50" HeightRequest="40" 
+                                CornerRadius="8" BackgroundColor="#9C27B0" TextColor="White"
+                                Clicked="OnActivatePartyClicked" />
+                    </Grid>
+                    
+                    <!-- Rutina de relajación -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="😴 Modo Relajación" FontSize="14" FontAttributes="Bold" />
+                            <Label Text="Música suave, luces cálidas, volumen bajo" FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Button Grid.Column="1" Text="▶️" WidthRequest="50" HeightRequest="40" 
+                                CornerRadius="8" BackgroundColor="#9C27B0" TextColor="White"
+                                Clicked="OnActivateRelaxClicked" />
+                    </Grid>
+                    
+                    <!-- Apagar todo -->
+                    <Button Text="📴 Apagar Todo el Entretenimiento" 
+                            BackgroundColor="#F44336" TextColor="White" CornerRadius="8"
+                            Margin="0,15,0,0" Clicked="OnTurnOffAllClicked" />
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>

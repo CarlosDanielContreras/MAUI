@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SmartHomeApp.SettingsPage"
+             Title="⚙️ Configuración">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="CardFrameStyle" TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="HasShadow" Value="True" />
+                <Setter Property="Margin" Value="10" />
+                <Setter Property="Padding" Value="15" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView BackgroundColor="#F5F5F5">
+        <StackLayout Padding="20">
+            
+            <!-- Header -->
+            <Frame BackgroundColor="#607D8B" CornerRadius="12" Margin="0,0,0,20">
+                <StackLayout>
+                    <Label Text="Configuración del Sistema" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+                    <Label Text="Personaliza tu casa inteligente"
+                           FontSize="14" 
+                           TextColor="White" 
+                           HorizontalOptions="Center" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Perfil de Usuario -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="👤 Perfil de Usuario" FontSize="18" FontAttributes="Bold" />
+                    
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Frame Grid.Column="0" WidthRequest="60" HeightRequest="60" CornerRadius="30" 
+                               BackgroundColor="#2196F3" Padding="0">
+                            <Label Text="👤" FontSize="30" TextColor="White" 
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Frame>
+                        <StackLayout Grid.Column="1" Margin="15,0">
+                            <Label x:Name="UserNameLabel" Text="Juan Pérez" FontSize="16" FontAttributes="Bold" />
+                            <Label Text="Administrador" FontSize="12" TextColor="Gray" />
+                            <Label Text="juan.perez@email.com" FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Button Grid.Column="2" Text="✏️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#607D8B" TextColor="White"
+                                Clicked="OnEditProfileClicked" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Configuración General -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="🏠 Configuración General" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- Nombre de la casa -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="Nombre de la casa" FontSize="14" />
+                            <Label x:Name="HouseNameLabel" Text="Mi Casa Inteligente" FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Button Grid.Column="1" Text="✏️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#607D8B" TextColor="White"
+                                Clicked="OnEditHouseNameClicked" />
+                    </Grid>
+                    
+                    <!-- Ubicación -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="📍 Ubicación" FontSize="14" />
+                            <Label x:Name="LocationLabel" Text="Bogotá, Colombia" FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Button Grid.Column="1" Text="📍" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#607D8B" TextColor="White"
+                                Clicked="OnEditLocationClicked" />
+                    </Grid>
+                    
+                    <!-- Zona horaria -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🕐 Zona horaria" FontSize="14" />
+                            <Label Text="GMT-5 (Bogotá)" FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Button Grid.Column="1" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#607D8B" TextColor="White"
+                                Clicked="OnEditTimezoneClicked" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Preferencias -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="⚙️ Preferencias" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- Unidades de temperatura -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="🌡️ Unidades de temperatura" VerticalOptions="Center" />
+                        <Picker Grid.Column="1" x:Name="TemperatureUnitPicker" WidthRequest="100">
+                            <Picker.Items>
+                                <x:String>Celsius (°C)</x:String>
+                                <x:String>Fahrenheit (°F)</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </Grid>
+                    
+                    <!-- Tema de la app -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="🎨 Tema de la aplicación" VerticalOptions="Center" />
+                        <Picker Grid.Column="1" x:Name="ThemePicker" WidthRequest="100">
+                            <Picker.Items>
+                                <x:String>Claro</x:String>
+                                <x:String>Oscuro</x:String>
+                                <x:String>Automático</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </Grid>
+                    
+                    <!-- Idioma -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="🌐 Idioma" VerticalOptions="Center" />
+                        <Picker Grid.Column="1" x:Name="LanguagePicker" WidthRequest="100">
+                            <Picker.Items>
+                                <x:String>Español</x:String>
+                                <x:String>English</x:String>
+                                <x:String>Français</x:String>
+                                <x:String>Português</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Notificaciones -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="🔔 Notificaciones" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- Notificaciones push -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="📱 Notificaciones push" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" x:Name="PushNotificationsSwitch" IsToggled="True" />
+                    </Grid>
+                    
+                    <!-- Alertas de seguridad -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="🚨 Alertas de seguridad" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" x:Name="SecurityAlertsSwitch" IsToggled="True" />
+                    </Grid>
+                    
+                    <!-- Reportes de energía -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="⚡ Reportes de energía" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" x:Name="EnergyReportsSwitch" IsToggled="True" />
+                    </Grid>
+                    
+                    <!-- Mantenimiento -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="🔧 Recordatorios de mantenimiento" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" x:Name="MaintenanceRemindersSwitch" IsToggled="True" />
+                    </Grid>
+                    
+                    <!-- Configurar horarios -->
+                    <Button Text="⏰ Configurar Horarios de Notificación" 
+                            BackgroundColor="#607D8B" TextColor="White" CornerRadius="8"
+                            Margin="0,10,0,0" Clicked="OnConfigureNotificationTimesClicked" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Dispositivos Conectados -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="📱 Dispositivos Conectados" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- Lista de dispositivos -->
+                    <StackLayout x:Name="DevicesStack">
+                        <!-- Hub principal -->
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Label Grid.Column="0" Text="🏠" VerticalOptions="Center" FontSize="20" />
+                            <StackLayout Grid.Column="1" Margin="10,0">
+                                <Label Text="Hub Principal" FontSize="14" FontAttributes="Bold" />
+                                <Label Text="SmartHome-HUB-001 • Conectado" FontSize="12" TextColor="Gray" />
+                            </StackLayout>
+                            <Label Grid.Column="2" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        </Grid>
+                        
+                        <!-- Sensores -->
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Label Grid.Column="0" Text="🔍" VerticalOptions="Center" FontSize="20" />
+                            <StackLayout Grid.Column="1" Margin="10,0">
+                                <Label Text="Sensores Multipropósito" FontSize="14" FontAttributes="Bold" />
+                                <Label Text="8 sensores • Todos conectados" FontSize="12" TextColor="Gray" />
+                            </StackLayout>
+                            <Label Grid.Column="2" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        </Grid>
+                        
+                        <!-- Cámaras -->
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Label Grid.Column="0" Text="📹" VerticalOptions="Center" FontSize="20" />
+                            <StackLayout Grid.Column="1" Margin="10,0">
+                                <Label Text="Cámaras de Seguridad" FontSize="14" FontAttributes="Bold" />
+                                <Label Text="3 cámaras • 2 activas" FontSize="12" TextColor="Gray" />
+                            </StackLayout>
+                            <Label Grid.Column="2" Text="●" TextColor="#FF9800" VerticalOptions="Center" FontSize="20" />
+                        </Grid>
+                        
+                        <!-- Switches inteligentes -->
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Label Grid.Column="0" Text="💡" VerticalOptions="Center" FontSize="20" />
+                            <StackLayout Grid.Column="1" Margin="10,0">
+                                <Label Text="Switches Inteligentes" FontSize="14" FontAttributes="Bold" />
+                                <Label Text="12 switches • Todos conectados" FontSize="12" TextColor="Gray" />
+                            </StackLayout>
+                            <Label Grid.Column="2" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                        </Grid>
+                    </StackLayout>
+                    
+                    <Button Text="🔄 Buscar Nuevos Dispositivos" 
+                            BackgroundColor="#2196F3" TextColor="White" CornerRadius="8"
+                            Margin="0,15,0,0" Clicked="OnScanDevicesClicked" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Red y Conexión -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="🌐 Red y Conexión" FontSize="16" FontAttributes="Bold" />
+                    
+                    <!-- WiFi -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="📶 Red WiFi" FontSize="14" FontAttributes="Bold" />
+                            <Label x:Name="WiFiNetworkLabel" Text="MiCasa_5G • Conectado" FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Button Grid.Column="1" Text="⚙️" WidthRequest="40" HeightRequest="40" 
+                                CornerRadius="20" BackgroundColor="#607D8B" TextColor="White"
+                                Clicked="OnWiFiSettingsClicked" />
+                    </Grid>
+                    
+                    <!-- Servidor local -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="🖥️ Servidor Local" FontSize="14" FontAttributes="Bold" />
+                            <Label Text="192.168.1.100 • Activo" FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Label Grid.Column="1" Text="●" TextColor="#4CAF50" VerticalOptions="Center" FontSize="20" />
+                    </Grid>
+                    
+                    <!-- Nube -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="☁️ Sincronización en la Nube" FontSize="14" FontAttributes="Bold" />
+                            <Label Text="Última sync: Hace 5 min" FontSize="12" TextColor="Gray" />
+                        </StackLayout>
+                        <Switch Grid.Column="1" x:Name="CloudSyncSwitch" IsToggled="True" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Seguridad y Privacidad -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="🔒 Seguridad y Privacidad" FontSize="16" FontAttributes="Bold" />
+                    
+                    <Button Text="🔑 Cambiar PIN de Seguridad" 
+                            BackgroundColor="#607D8B" TextColor="White" CornerRadius="8"
+                            Clicked="OnChangePinClicked" />
+                    
+                    <Button Text="👥 Gestionar Usuarios" 
+                            BackgroundColor="#607D8B" TextColor="White" CornerRadius="8"
+                            Clicked="OnManageUsersClicked" />
+                    
+                    <Button Text="📊 Política de Privacidad" 
+                            BackgroundColor="#607D8B" TextColor="White" CornerRadius="8"
+                            Clicked="OnPrivacyPolicyClicked" />
+                    
+                    <Button Text="🛡️ Configurar Autenticación Biométrica" 
+                            BackgroundColor="#607D8B" TextColor="White" CornerRadius="8"
+                            Clicked="OnBiometricAuthClicked" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Mantenimiento y Soporte -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="🔧 Mantenimiento y Soporte" FontSize="16" FontAttributes="Bold" />
+                    
+                    <Grid ColumnDefinitions="*,*">
+                        <Button Grid.Column="0" Text="🔄 Actualizar Sistema" 
+                                BackgroundColor="#4CAF50" TextColor="White" CornerRadius="8"
+                                Margin="5" Clicked="OnUpdateSystemClicked" />
+                        <Button Grid.Column="1" Text="📊 Diagnóstico" 
+                                BackgroundColor="#2196F3" TextColor="White" CornerRadius="8"
+                                Margin="5" Clicked="OnRunDiagnosticsClicked" />
+                    </Grid>
+                    
+                    <Grid ColumnDefinitions="*,*">
+                        <Button Grid.Column="0" Text="📋 Logs del Sistema" 
+                                BackgroundColor="#FF9800" TextColor="White" CornerRadius="8"
+                                Margin="5" Clicked="OnViewLogsClicked" />
+                        <Button Grid.Column="1" Text="💬 Soporte Técnico" 
+                                BackgroundColor="#9C27B0" TextColor="White" CornerRadius="8"
+                                Margin="5" Clicked="OnContactSupportClicked" />
+                    </Grid>
+                    
+                    <Button Text="🔄 Reiniciar Sistema Completo" 
+                            BackgroundColor="#F44336" TextColor="White" CornerRadius="8"
+                            Margin="0,10,0,0" Clicked="OnRestartSystemClicked" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Información del Sistema -->
+            <Frame Style="{StaticResource CardFrameStyle}">
+                <StackLayout>
+                    <Label Text="ℹ️ Información del Sistema" FontSize="16" FontAttributes="Bold" />
+                    
+                    <Grid ColumnDefinitions="*,*">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="Versión de la App" FontSize="12" TextColor="Gray" />
+                            <Label Text="v2.1.3" FontSize="14" FontAttributes="Bold" />
+                        </StackLayout>
+                        <StackLayout Grid.Column="1">
+                            <Label Text="Versión del Firmware" FontSize="12" TextColor="Gray" />
+                            <Label Text="v1.8.2" FontSize="14" FontAttributes="Bold" />
+                        </StackLayout>
+                    </Grid>
+                    
+                    <Grid ColumnDefinitions="*,*">
+                        <StackLayout Grid.Column="0">
+                            <Label Text="Dispositivos Conectados" FontSize="12" TextColor="Gray" />
+                            <Label Text="23 dispositivos" FontSize="14" FontAttributes="Bold" />
+                        </StackLayout>
+                        <StackLayout Grid.Column="1">
+                            <Label Text="Tiempo Activo" FontSize="12" TextColor="Gray" />
+                            <Label Text="15 días" FontSize="14" FontAttributes="Bold" />
+                        </StackLayout>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>
